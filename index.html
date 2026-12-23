@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Armish</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(105, 35, 53, 0.25), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(75, 25, 40, 0.22), transparent 45%),
+        linear-gradient(135deg, #100e10, #191316 55%, #100e10);
+    color: #eee5e5;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 45px 45px;
+    z-index: 0;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 850px;
+    min-height: 75vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: appear 0.7s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-heading {
+    color: #bd858f;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.1;
+    color: #f4e8e9;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: clamp(32px, 6vw, 48px);
+    color: #f0dfe2;
+    margin-bottom: 28px;
+}
+
+.story {
+    max-width: 650px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2.15;
+    color: #c9bfc1;
+    white-space: normal;
+}
+
+.story p {
+    margin-bottom: 16px;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: #98616d;
+    margin: 25px auto;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 30px 0;
+    width: 100%;
+}
+
+.gallery img {
+    width: min(210px, 42vw);
+    height: 260px;
+    object-fit: cover;
+    border: 1px solid #76505a;
+    padding: 5px;
+    background: #21191c;
+    border-radius: 2px;
+}
+
+.photo {
+    width: min(280px, 75vw);
+    height: 340px;
+    object-fit: cover;
+    border: 1px solid #76505a;
+    padding: 5px;
+    background: #21191c;
+    margin: 25px 0;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: transparent;
+    color: #eadadd;
+    border: 1px solid #80545e;
+    padding: 12px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #75414e;
+    border-color: #a36c78;
+    color: white;
+}
+
+.page-number {
+    color: #806c70;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        padding: 25px 16px;
+    }
+
+    .page {
+        min-height: 80vh;
+    }
+
+    .story {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .gallery img {
+        height: 210px;
+    }
+
+    .photo {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<!-- CHAPTER 1 -->
+<section class="page active" id="page1">
+    <div class="small-heading">A story worth remembering</div>
+    <h1>Our Story.</h1>
+    <div class="line"></div>
+    <div class="story">
+        <p>Some stories begin with a plan, while others begin without any expectations.</p>
+        <p>Ours started on a trip, without either of us knowing that a simple meeting would eventually turn into so many memories.</p>
+        <p>We didn't know what was coming next. We were just two people who happened to meet.</p>
+        <p>And that's where our story began.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page2')">Begin our story →</button>
+    </div>
+    <div class="page-number">01 / 14</div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="page" id="page2">
+    <div class="small-heading">Chapter 02 · 8 June</div>
+    <h2>The First Meeting</h2>
+    <div class="story">
+        <p>It was 8 June when we met for the very first time on a trip to Mussoorie.</p>
+        <p>The trip was arranged through a friend, and that's how we ended up meeting each other.</p>
+        <p>At first, there was nothing extraordinary about the meeting. No instant feelings, no special thoughts. We were simply two people meeting for the first time.</p>
+        <p>But sometimes, the most unexpected stories begin with the simplest meetings.</p>
+        <p>And this was just the beginning.</p>
+    </div>
+
+    <div class="gallery">
+        <img src="images/mussoorie1.jpg" alt="Mussoorie memory 1">
+        <img src="images/mussoorie2.jpeg" alt="Mussoorie memory 2">
+        <img src="images/mussoorie3.jpeg" alt="Mussoorie memory 3">
+    </div>
+
+    <div class="navigation">
+        <button onclick="showPage('page1')">← Previous</button>
+        <button onclick="showPage('page3')">Next →</button>
+    </div>
+    <div class="page-number">02 / 14</div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="page" id="page3">
+    <div class="small-heading">Chapter 03</div>
+    <h2>Two Days in Mussoorie</h2>
+    <div class="story">
+        <p>After the first meeting, we continued spending time together during the trip.</p>
+        <p>At first, everything was normal. But after two days, I started noticing something different.</p>
+        <p>You began caring for me, looking after me, and slowly we started connecting with each other.</p>
+        <p>It wasn't something that happened all at once. It happened naturally, through little moments and the time we spent together.</p>
+        <p>Those two days made our trip a little more memorable than I had expected.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page2')">← Previous</button>
+        <button onclick="showPage('page4')">Next →</button>
+    </div>
+    <div class="page-number">03 / 14</div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="page" id="page4">
+    <div class="small-heading">Chapter 04</div>
+    <h2>The First Conversations</h2>
+    <div class="story">
+        <p>After coming back home, we didn't really connect for a day.</p>
+        <p>But then you got worried and texted me on my number. You also sent me an Instagram request.</p>
+        <p>And that's how our conversations started.</p>
+        <p>What began with a simple message slowly turned into regular conversations. We started talking more and getting to know each other.</p>
+        <p>Neither of us knew how much those little conversations would become a part of our everyday lives.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page3')">← Previous</button>
+        <button onclick="showPage('page5')">Next →</button>
+    </div>
+    <div class="page-number">04 / 14</div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="page" id="page5">
+    <div class="small-heading">Chapter 05</div>
+    <h2>Hours That Felt Like Minutes</h2>
+    <div class="story">
+        <p>After 3–4 days of talking, I started flirting with you.</p>
+        <p>Slowly, our conversations became longer and longer. We started having daily phone calls, sometimes lasting four or five hours.</p>
+        <p>We talked about so many things that sometimes we didn't even realise how much time had passed.</p>
+        <p>Those calls slowly became a part of our daily routine.</p>
+        <p>And without even noticing, talking to you became one of my favourite parts of the day.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page4')">← Previous</button>
+        <button onclick="showPage('page6')">Next →</button>
+    </div>
+    <div class="page-number">05 / 14</div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section class="page" id="page6">
+    <div class="small-heading">Chapter 06 · 19 June</div>
+    <h2>The First Meetup</h2>
+    <div class="story">
+        <p>Our first meetup after the Mussoorie trip was on 19 June, at altamash birthday party.</p>
+        <p>I arrived late, and after the celebration, we finally got some time to sit together and talk.</p>
+        <p>Later, we decided to go and buy Hot Wheels. Nobody else came along, so we went together.</p>
+        <p>And something I still remember is that you bought Hot Wheels for me. I honestly wasn't expecting that little surprise.</p>
+        <p>After that, we ate together and eventually went home.</p>
+        <p>It wasn't a big or fancy date, but it became one of those little memories that stayed with me.</p>
+    </div>
+
+    <img class="photo" src="images/12.jpeg" alt="19 June memory">
+
+    <div class="navigation">
+        <button onclick="showPage('page5')">← Previous</button>
+        <button onclick="showPage('page7')">Next →</button>
+    </div>
+    <div class="page-number">06 / 14</div>
+</section>
+
+<!-- CHAPTER 7 -->
+<section class="page" id="page7">
+    <div class="small-heading">Chapter 07 · 7 July</div>
+    <h2>A White Rose</h2>
+    <div class="story">
+        <p>We met again on 7 July at aleena birthday party.</p>
+        <p>I took a white rose for you, and you were wearing a beautiful white dress.</p>
+        <p>That night, you asked me if I had feelings for you.</p>
+        <p>I finally gathered the courage to tell you what I felt. I said, "Yes, I love you."</p>
+        <p>But your answer was different from what I had hoped for. You told me that you didn't have feelings for me and didn't want a relationship. You also asked me to stop and not talk to you.</p>
+        <p>I respected what you said and stopped talking for a few days.</p>
+        <p>It wasn't the conversation I had imagined, but it became an important part of our story.</p>
+    </div>
+
+    <img class="photo" src="images/white.jpeg" alt="7 July memory">
+
+    <div class="navigation">
+        <button onclick="showPage('page6')">← Previous</button>
+        <button onclick="showPage('page8')">Next →</button>
+    </div>
+    <div class="page-number">07 / 14</div>
+</section>
+
+<!-- CHAPTER 8 -->
+<section class="page" id="page8">
+    <div class="small-heading">Chapter 08</div>
+    <h2>Learning to Understand</h2>
+    <div class="story">
+        <p>After a few days, we started talking again.</p>
+        <p>I still used to flirt with you, but you would call me "Janglee" and tell me not to.</p>
+        <p>I kept trying to explain my feelings and make you understand what you meant to me.</p>
+        <p>But you still didn't feel the same way.</p>
+        <p>It was a confusing time for me. I wanted things to be different, but I was slowly learning that feelings cannot be forced.</p>
+        <p>Some things take time, and sometimes two people don't feel the same way at the same moment.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page7')">← Previous</button>
+        <button onclick="showPage('page9')">Next →</button>
+    </div>
+    <div class="page-number">08 / 14</div>
+</section>
+
+<!-- CHAPTER 9 -->
+<section class="page" id="page9">
+    <div class="small-heading">Chapter 09</div>
+    <h2>Nine Days of Silence</h2>
+    <div class="story">
+        <p>After trying to explain my feelings, things became difficult again.</p>
+        <p>There came a point when I asked you to block me everywhere because I was finding it difficult to stop myself from reaching out.</p>
+        <p>You did, and we stopped talking for nine days.</p>
+        <p>Those nine days felt different because we had become so used to talking every day.</p>
+        <p>Eventually, we found our way back to talking again.</p>
+        <p>Looking back, that was another unexpected turn in our story.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page8')">← Previous</button>
+        <button onclick="showPage('page10')">Next →</button>
+    </div>
+    <div class="page-number">09 / 14</div>
+</section>
+
+<!-- CHAPTER 10 -->
+<section class="page" id="page10">
+    <div class="small-heading">Chapter 10</div>
+    <h2>Conversations From Afar</h2>
+    <div class="story">
+        <p>After those nine days, we somehow started talking again.</p>
+        <p>A little later, you went to your Nani's house.</p>
+        <p>Even though you were away, we continued talking every day.</p>
+        <p>We would share our days, have our usual conversations, and stay connected despite being in different places.</p>
+        <p>It was nice how our conversations continued even when we couldn't meet.</p>
+        <p>And then, after some time, you came back.</p>
+    </div>
+    <div class="navigation">
+        <button onclick="showPage('page9')">← Previous</button>
+        <button onclick="showPage('page11')">Next →</button>
+    </div>
+    <div class="page-number">10 / 14</div>
+</section>
+
+<!-- CHAPTER 11 -->
+<section class="page" id="page11">
+    <div class="small-heading">Chapter 11 · 7 September</div>
+    <h2>Another Beginning</h2>
+    <div class="story">
+        <p>On 7 September, after you came back, we finally met again.</p>
+        <p>This time, I brought a bouquet of roses for you.</p>
+        <p>We went on a date first time and spent some time together. It felt nice to see you again after all those days.</p>
+        <p>There was no big plan or anything extraordinary. Just the two of us, spending another day together and making another memory.</p>
+        <p>Little did I know that we still had so many special moments waiting ahead of us.</p>
+    </div>
+    <img class="photo" src="images/first.jpeg" alt="7 september memory">
+
+    <div class="navigation">
+        <button onclick="showPage('page10')">← Previous</button>
+        <button onclick="showPage('page12')">Next →</button>
+    </div>
+    <div class="page-number">11 / 14</div>
+</section>
+
+<!-- CHAPTER 12 -->
+<section class="page" id="page12">
+    <div class="small-heading">Chapter 12 · 11 September</div>
+    <h2>Just the Two of Us</h2>
+    <div class="story">
+        <p>On 11 September, we met again, but this time we had a different plan.</p>
+        <p>We played badminton together, just the two of us.</p>
+        <p>It was a simple day filled with a little competition, laughter, and time spent together.</p>
+        <p>I brought flowers for you that day too.</p>
+        <p>It wasn't a fancy date or anything extraordinary, but I enjoyed those little moments with you.</p>
+        <p>Sometimes, it's the simplest plans that turn into the sweetest memories.</p>
+    </div>
+    <img class="photo" src="images/bd.jpeg" alt="11 september memory">
+    <div class="navigation">
+        <button onclick="showPage('page11')">← Previous</button>
+        <button onclick="showPage('page13')">Next →</button>
+    </div>
+    <div class="page-number">12 / 14</div>
+</section>
+
+<!-- CHAPTER 13 -->
+<section class="page" id="page13">
+    <div class="small-heading">Chapter 13 · 14 September</div>
+    <h2>The First Hand Hold</h2>
+    <div class="story">
+        <p>14 September was your birthday.</p>
+        <p>My friends and your friends came together to celebrate your special day.</p>
+        <p>After the celebration, everyone eventually left, but we decided to stay together a little longer.</p>
+        <p>We went for a walk and then to a café, where we spent some time talking.</p>
+        <p>Later, while I was dropping you home in a cab, something happened that I still remember clearly.</p>
+        <p>For the first time, you held my hand.</p>
+        <p>It was such a small moment, but it meant a lot to me.</p>
+        <p>And from that moment, things between us started changing. It felt like a new chapter was beginning, even though neither of us knew exactly when it had started.</p>
+    </div>
+
+    <div class="gallery">
+        <img src="images/1.jpeg" alt="14 September memory 1">
+        <img src="images/2.jpeg" alt="14 September memory 2">
+    </div>
+
+    <div class="navigation">
+        <button onclick="showPage('page12')">← Previous</button>
+        <button onclick="showPage('page14')">Next →</button>
+    </div>
+    <div class="page-number">13 / 14</div>
+</section>
+
+<!-- CHAPTER 14 -->
+<section class="page" id="page14">
+    <div class="small-heading">Chapter 14 · 28 September & 15 October</div>
+    <h2>No Official Date, Just Us</h2>
+    <div class="story">
+        <p>On 28 September, we met again and watched a movie together.</p>
+        <p>And then came 15 October.</p>
+        <p>I had prepared the terrace with a mattress, a table, and pasta. We sat together, talked, and listened to songs.</p>
+        <p>Everything felt simple and peaceful. There was no big plan, just the two of us spending time together.</p>
+        <p>And that night, we shared our first kiss.</p>
+        <p>The funny thing is, even today, we don't know the exact date when everything officially started.</p>
+        <p>There was no proper confession or a particular day when we decided that we were together.</p>
+        <p>It just happened naturally, somewhere between all those conversations, meetings, and little moments.</p>
+        <p>Neither of us knows exactly when it started.</p>
+        <p>But we know how it happened.</p>
+        <p>And that's what makes this story ours.</p>
+    </div>
+
+    <div class="navigation">
+        <button onclick="showPage('page13')">← Previous</button>
+        <button onclick="showPage('page1')">Read Again ↻</button>
+    </div>
+    <div class="page-number">14 / 14</div>
+</section>
+
+</div>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    const nextPage = document.getElementById(pageId);
+
+    if (nextPage) {
+        nextPage.classList.add('active');
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+}
+</script>
+
+</body>
+</html>
